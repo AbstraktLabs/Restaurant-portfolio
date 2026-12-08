@@ -41,7 +41,7 @@ NEXT_PUBLIC_BASE_PATH=/Restaurant-portfolio npm run build
 The demo uses public listings where they exist and sample content where they don't.
 
 - **Confirmed from public listings:** name, phone (+977 976-1722630), Kalanki location, closing time of 9:30 PM, Facebook page.
-- **Needs confirming:** opening time (shown as 10:00 AM), the map pin position, the email address.
+- **Needs confirming:** opening time (shown as 10:00 AM; change both `hours` and `opens` in `site.ts`, since the footer's live "Open now" badge reads `opens` and `closes`), the map pin position, the email address.
 - **Sample content:** every menu item, dish description and price.
 
 ## Structure

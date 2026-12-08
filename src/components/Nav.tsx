@@ -124,7 +124,7 @@ export function Nav() {
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="font-display block py-2 text-4xl text-cream transition-colors hover:text-amber"
+                className="heading block py-2 text-4xl text-cream transition-colors hover:text-amber"
               >
                 {link.label}
               </a>

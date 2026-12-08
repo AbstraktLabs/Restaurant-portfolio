@@ -1,37 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Fraunces, Instrument_Sans, Lobster, Yatra_One } from "next/font/google";
+import { Lobster, Mukta, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Plus Jakarta Sans for all text, Mukta for Nepali (Devanagari) dish names,
+// Lobster only inside the logo.
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["SOFT", "WONK", "opsz"],
   display: "swap",
 });
 
-const instrument = Instrument_Sans({
-  variable: "--font-instrument",
-  subsets: ["latin"],
+const mukta = Mukta({
+  variable: "--font-mukta",
+  weight: ["500", "700", "800"],
+  subsets: ["devanagari", "latin"],
   display: "swap",
 });
 
 const lobster = Lobster({
   variable: "--font-lobster",
   weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const yatra = Yatra_One({
-  variable: "--font-yatra",
-  weight: "400",
-  subsets: ["devanagari", "latin"],
-  display: "swap",
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
   subsets: ["latin"],
   display: "swap",
 });
@@ -50,9 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${instrument.variable} ${lobster.variable} ${yatra.variable} ${caveat.variable} antialiased`}
+      className={`${jakarta.variable} ${mukta.variable} ${lobster.variable} antialiased`}
     >
-      <body className="grain min-h-full">{children}</body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

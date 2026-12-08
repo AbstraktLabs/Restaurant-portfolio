@@ -19,13 +19,12 @@ export default function Home() {
         <Garland className="-mt-2" />
         <About />
         <Marquee />
-        <div className="paper">
+        <div className="bg-paper text-brown">
           <Dishes />
           <Menu />
         </div>
         <Evenings />
         <Visit />
-        <Garland swags={3} bulbsPerSwag={6} />
       </main>
       <Footer />
       <RevealObserver />

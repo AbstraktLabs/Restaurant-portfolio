@@ -43,33 +43,24 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-ink/30 sm:hidden" />
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pt-28 pb-8 sm:px-8 sm:pb-10">
-        <div className="max-w-3xl">
-          <div className="relative mb-6 h-24 w-24 sm:mb-7 sm:h-40 sm:w-40">
-            <svg
-              viewBox="0 0 100 100"
-              className="ring-spin absolute -inset-3 text-amber/50"
-              aria-hidden="true"
-            >
-              <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="1 3.2" />
-            </svg>
-            <Logo className="logo-in h-full w-full drop-shadow-[0_10px_30px_rgb(0_0_0/0.6)]" />
-          </div>
+        <div className="max-w-5xl">
+          <Logo className="logo-in mb-7 block h-24 w-24 drop-shadow-[0_10px_30px_rgb(0_0_0/0.6)] sm:h-36 sm:w-36" />
 
           <p className="eyebrow hero-in text-amber [text-shadow:0_1px_14px_rgb(0_0_0/0.9)]" style={{ "--d": "0.35s" } as CSSProperties}>
             {site.area} · Kathmandu
           </p>
 
-          <h1 className="font-display mt-5 text-[clamp(2.75rem,7.5vw,6.5rem)] leading-[0.95] font-medium tracking-[-0.02em] text-cream">
+          <h1 className="heading mt-5 text-[clamp(2.6rem,6.2vw,5.6rem)] leading-[0.98] text-cream">
             <span className="hero-in block" style={{ "--d": "0.45s" } as CSSProperties}>
               Come hungry.
             </span>
-            <span className="hero-in font-display-italic block text-amber" style={{ "--d": "0.6s" } as CSSProperties}>
+            <span className="hero-in block text-amber" style={{ "--d": "0.6s" } as CSSProperties}>
               Stay for the lights.
             </span>
           </h1>
 
           <p
-            className="hero-in mt-5 max-w-xl text-base leading-relaxed text-cream/80 sm:mt-6 sm:text-lg"
+            className="hero-in mt-6 max-w-lg text-base leading-relaxed text-cream/75 sm:text-lg"
             style={{ "--d": "0.8s" } as CSSProperties}
           >
             Newari khaja, momo and fast food in a string-lit garden courtyard. Eat in under the
@@ -102,7 +93,7 @@ export function Hero() {
           </ul>
           <a
             href="#about"
-            className="scroll-cue hidden shrink-0 items-center gap-3 text-xs tracking-[0.2em] text-cream/60 uppercase transition-colors hover:text-amber sm:flex"
+            className="scroll-cue hidden shrink-0 items-center gap-3 text-xs font-medium tracking-[0.16em] text-cream/60 uppercase transition-colors hover:text-amber sm:flex"
           >
             Scroll
             <span className="relative block h-9 w-px overflow-hidden bg-cream/20">

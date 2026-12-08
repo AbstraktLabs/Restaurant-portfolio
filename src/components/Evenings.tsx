@@ -26,14 +26,14 @@ export function Evenings() {
           <h2
             data-reveal
             style={{ "--d": 100 } as CSSProperties}
-            className="font-display mt-6 text-[clamp(2.5rem,6vw,5rem)] leading-[0.98] font-medium tracking-[-0.02em]"
+            className="heading mt-5 text-[clamp(2.3rem,5.4vw,4.4rem)]"
           >
-            Some nights, the courtyard <span className="font-display-italic text-amber">turns into a stage.</span>
+            Some nights, the courtyard <span className="text-amber">turns into a stage.</span>
           </h2>
           <p
             data-reveal
             style={{ "--d": 200 } as CSSProperties}
-            className="mt-7 max-w-xl text-lg leading-relaxed text-cream/75"
+            className="mt-6 max-w-xl text-lg leading-relaxed text-cream/70"
           >
             Open mic, acoustic sets and live music under the string lights. We post every event on
             Facebook first, with the date, the line-up and whether to book a table.
@@ -53,15 +53,15 @@ export function Evenings() {
         </div>
 
         <div
-          data-reveal="right"
+          data-reveal
           style={{ "--d": 200 } as CSSProperties}
-          className="relative rounded-[1.75rem] border border-amber/25 bg-ink/70 p-8 backdrop-blur-md sm:p-10"
+          className="relative rounded-3xl border border-cream/10 bg-ink/60 p-8 backdrop-blur-xl sm:p-10"
         >
-          <p className="font-hand text-3xl text-amber">Book the hut</p>
-          <h3 className="font-display mt-3 text-3xl leading-tight font-medium sm:text-4xl">
+          <p className="eyebrow text-amber">Book the hut</p>
+          <h3 className="heading mt-4 text-3xl sm:text-[2.1rem]">
             Birthdays, office dinners and the whole gang.
           </h3>
-          <p className="mt-4 leading-relaxed text-cream/70">
+          <p className="mt-4 leading-relaxed text-cream/65">
             The raised bamboo hut sits at the end of the garden, away from the path. Call a day ahead
             and we&apos;ll set it up for your group, lights on.
           </p>
