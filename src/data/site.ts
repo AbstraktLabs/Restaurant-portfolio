@@ -21,6 +21,9 @@ export const site = {
     { days: "Home delivery", time: "Till 9:30 PM" },
   ],
   hoursShort: "Open daily till 9:30 PM",
+  // Used by the live "open now" badge, in Kathmandu time (24-hour clock).
+  opens: { hour: 10, minute: 0, label: "10:00 AM" },
+  closes: { hour: 21, minute: 30, label: "9:30 PM" },
   map: {
     lat: 27.689551,
     lng: 85.284397,

@@ -27,10 +27,18 @@ const features = [
   },
 ];
 
+function PhotoTag({ children }: { children: string }) {
+  return (
+    <span className="absolute top-4 left-4 rounded-full bg-ink/60 px-3 py-1.5 text-xs font-semibold text-cream backdrop-blur-md">
+      {children}
+    </span>
+  );
+}
+
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden pt-10 pb-28 sm:pb-36">
-      <div className="mx-auto grid max-w-7xl gap-16 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+    <section id="about" className="relative pt-12 pb-28 sm:pb-36">
+      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-2 lg:gap-24">
         <div>
           <p data-reveal className="eyebrow text-amber">
             The place
@@ -38,14 +46,14 @@ export function About() {
           <h2
             data-reveal
             style={{ "--d": 100 } as CSSProperties}
-            className="font-display mt-6 text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] font-medium tracking-[-0.015em]"
+            className="heading mt-5 text-[clamp(2.1rem,4.6vw,3.6rem)]"
           >
-            A garden courtyard, <span className="font-display-italic text-amber">strung with light.</span>
+            A garden courtyard, <span className="text-amber">strung with light.</span>
           </h2>
           <div
             data-reveal
             style={{ "--d": 200 } as CSSProperties}
-            className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-cream/75"
+            className="mt-7 max-w-xl space-y-4 text-lg leading-relaxed text-cream/70"
           >
             <p>
               99 Foodies Hub is a garden restaurant in Khasi Bazar, Kalanki. Tables follow a terraced
@@ -58,61 +66,53 @@ export function About() {
             </p>
           </div>
 
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-cream/10 bg-cream/10 sm:grid-cols-2">
+          <ul className="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2">
             {features.map(({ icon: Icon, title, text }, i) => (
               <li
                 key={title}
                 data-reveal
-                style={{ "--d": 250 + i * 90 } as CSSProperties}
-                className="group bg-ink p-6 transition-colors duration-300 hover:bg-ink-2"
+                style={{ "--d": 250 + i * 80 } as CSSProperties}
+                className="flex gap-4"
               >
-                <Icon
-                  width={26}
-                  height={26}
-                  className="text-amber transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]"
-                />
-                <h3 className="font-display mt-4 text-xl text-cream">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-cream/60">{text}</p>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber/10 text-amber ring-1 ring-amber/20">
+                  <Icon width={21} height={21} />
+                </span>
+                <div>
+                  <h3 className="font-semibold tracking-tight text-cream">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-cream/55">{text}</p>
+                </div>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <figure data-reveal="right" className="photo-frame relative z-10 ml-auto w-[88%] rotate-[2deg]">
+        <div className="relative pb-16 sm:pb-20">
+          <figure
+            data-reveal="zoom"
+            className="relative ml-auto w-[86%] overflow-hidden rounded-3xl ring-1 ring-cream/10"
+          >
             <Image
               src={garden}
               alt="The terraced garden at night, strings of bulbs hanging over the tables beside a tall bamboo fence."
-              sizes="(min-width: 1024px) 40vw, 88vw"
-              className="aspect-square w-full object-cover"
+              sizes="(min-width: 1024px) 42vw, 86vw"
+              className="aspect-[4/5] w-full object-cover"
             />
-            <figcaption className="font-hand absolute bottom-2.5 left-4 text-2xl text-brown">
-              the terrace, after 7 pm
-            </figcaption>
+            <PhotoTag>The terrace</PhotoTag>
           </figure>
 
           <figure
-            data-reveal="left"
+            data-reveal
             style={{ "--d": 250 } as CSSProperties}
-            className="photo-frame absolute -bottom-14 -left-2 z-20 w-[52%] -rotate-[5deg] sm:-left-8"
+            className="absolute bottom-0 left-0 w-[52%] overflow-hidden rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)] ring-8 ring-ink"
           >
             <Image
               src={hut}
               alt="The raised bamboo hut, its roof outlined in small lights."
-              sizes="(min-width: 1024px) 22vw, 50vw"
+              sizes="(min-width: 1024px) 24vw, 52vw"
               className="aspect-[4/3] w-full object-cover"
             />
-            <figcaption className="font-hand absolute bottom-2 left-3.5 text-xl text-brown">
-              the bamboo hut
-            </figcaption>
+            <PhotoTag>The bamboo hut</PhotoTag>
           </figure>
-
-          <span
-            aria-hidden="true"
-            className="font-script absolute -top-10 right-0 z-30 text-5xl text-chili sm:-right-4 sm:text-6xl"
-          >
-            99
-          </span>
         </div>
       </div>
     </section>

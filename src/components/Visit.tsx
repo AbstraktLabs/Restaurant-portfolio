@@ -13,17 +13,17 @@ export function Visit() {
           <h2
             data-reveal
             style={{ "--d": 100 } as CSSProperties}
-            className="font-display mt-6 text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] font-medium tracking-[-0.015em]"
+            className="heading mt-5 text-[clamp(2.1rem,4.6vw,3.6rem)]"
           >
-            Find us in <span className="font-display-italic text-amber">Kalanki.</span>
+            Find us in <span className="text-amber">Kalanki.</span>
           </h2>
 
           <dl className="mt-12 divide-y divide-cream/10 border-y border-cream/10">
             <div data-reveal style={{ "--d": 150 } as CSSProperties} className="flex gap-5 py-6">
               <PinIcon width={22} height={22} className="mt-0.5 shrink-0 text-amber" />
               <div>
-                <dt className="text-xs font-semibold tracking-[0.18em] text-cream/50 uppercase">Address</dt>
-                <dd className="font-display mt-1.5 text-xl">
+                <dt className="text-xs font-semibold tracking-[0.14em] text-cream/45 uppercase">Address</dt>
+                <dd className="mt-1.5 text-lg font-semibold tracking-tight">
                   {site.area}
                   <br />
                   {site.city}
@@ -44,11 +44,11 @@ export function Visit() {
             <div data-reveal style={{ "--d": 220 } as CSSProperties} className="flex gap-5 py-6">
               <ClockIcon width={22} height={22} className="mt-0.5 shrink-0 text-amber" />
               <div className="w-full">
-                <dt className="text-xs font-semibold tracking-[0.18em] text-cream/50 uppercase">Hours</dt>
+                <dt className="text-xs font-semibold tracking-[0.14em] text-cream/45 uppercase">Hours</dt>
                 {site.hours.map((h) => (
                   <dd key={h.days} className="mt-1.5 flex justify-between gap-4 text-lg">
                     <span className="text-cream/70">{h.days}</span>
-                    <span className="font-display">{h.time}</span>
+                    <span className="font-semibold tabular-nums">{h.time}</span>
                   </dd>
                 ))}
               </div>
@@ -57,11 +57,11 @@ export function Visit() {
             <div data-reveal style={{ "--d": 290 } as CSSProperties} className="flex gap-5 py-6">
               <PhoneIcon width={22} height={22} className="mt-0.5 shrink-0 text-amber" />
               <div>
-                <dt className="text-xs font-semibold tracking-[0.18em] text-cream/50 uppercase">
+                <dt className="text-xs font-semibold tracking-[0.14em] text-cream/45 uppercase">
                   Orders & bookings
                 </dt>
                 <dd className="mt-1.5">
-                  <a href={site.phoneHref} className="font-display text-2xl transition-colors hover:text-amber">
+                  <a href={site.phoneHref} className="text-2xl font-semibold tracking-tight transition-colors hover:text-amber">
                     {site.phone}
                   </a>
                 </dd>
@@ -92,12 +92,12 @@ export function Visit() {
         <div
           data-reveal="fade"
           style={{ "--d": 200 } as CSSProperties}
-          className="map-frame relative min-h-[420px] overflow-hidden rounded-[1.75rem] border border-cream/10 bg-ink-2"
+          className="map-frame relative min-h-[420px] overflow-hidden rounded-3xl border border-cream/10 bg-ink-2"
         >
           <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_45%,rgb(242_200_75/0.12),transparent_60%)] text-center">
             <div>
               <PinIcon width={36} height={36} className="mx-auto text-amber" />
-              <p className="font-display mt-3 text-xl">{site.area}</p>
+              <p className="mt-3 text-lg font-semibold">{site.area}</p>
               <p className="text-sm text-cream/60">{site.city}</p>
             </div>
           </div>
@@ -108,7 +108,7 @@ export function Visit() {
             referrerPolicy="no-referrer-when-downgrade"
             className="absolute inset-0 h-full w-full border-0"
           />
-          <div className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-amber/20 ring-inset" />
+          <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-amber/20 ring-inset" />
         </div>
       </div>
     </section>
