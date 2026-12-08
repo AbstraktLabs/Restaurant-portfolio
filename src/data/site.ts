@@ -1,3 +1,5 @@
+import type { PhotoKey } from "./photos";
+
 // All editable site content lives here.
 //
 // Sources for the business facts (checked December 2026):
@@ -6,6 +8,7 @@
 // - "Open until 9:30 PM": Yandex Maps. The opening time below is a placeholder.
 // - Map pin: Kata Khane listing (OpenStreetMap / Overture data). Confirm on site.
 // - Menu items and prices are a sample for the demo. Replace with the real menu.
+// - Food photos are Pexels stock placeholders (see src/assets/stock/CREDITS.md).
 
 export const site = {
   name: "99 Foodies Hub",
@@ -14,6 +17,8 @@ export const site = {
   city: "Kathmandu-14, Nepal",
   phone: "+977 976-1722630",
   phoneHref: "tel:+9779761722630",
+  // Booking form opens WhatsApp to this number. Confirm the number uses WhatsApp.
+  whatsapp: "9779761722630",
   email: "99foodieshub@gmail.com",
   facebook: "https://www.facebook.com/99foodieshub99/",
   hours: [
@@ -34,11 +39,18 @@ export const mapEmbedUrl = `https://www.google.com/maps?q=${site.map.lat},${site
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.map.lat},${site.map.lng}`;
 
 export const navLinks = [
-  { href: "#about", label: "The place" },
   { href: "#dishes", label: "Dishes" },
   { href: "#menu", label: "Menu" },
-  { href: "#evenings", label: "Evenings" },
+  { href: "#courtyard", label: "The courtyard" },
+  { href: "#book", label: "Book" },
   { href: "#visit", label: "Visit" },
+] as const;
+
+export const features = [
+  { icon: "leaf", label: "Garden seating", note: "Tables along a terraced path" },
+  { icon: "hut", label: "The bamboo hut", note: "Raised seating for groups" },
+  { icon: "scooter", label: "Home delivery", note: "Call, and we bring it over" },
+  { icon: "music", label: "Live music", note: "Open mic and acoustic nights" },
 ] as const;
 
 export type Dish = {
@@ -46,32 +58,37 @@ export type Dish = {
   name: string;
   description: string;
   price: number;
+  photo: PhotoKey;
 };
 
 export const signatureDishes: Dish[] = [
   {
-    nepali: "मःम",
+    nepali: "झोल मःम",
     name: "Jhol Momo",
-    description: "Chicken momo steamed to order, served in a warm sesame and tomato jhol.",
+    description: "Chicken momo steamed to order, in a warm sesame and tomato broth.",
     price: 220,
+    photo: "jholMomo",
   },
   {
-    nepali: "समय बजी",
-    name: "Samay Baji",
-    description: "The Newari platter. Beaten rice, choila, bara, egg, spiced potato and achar.",
-    price: 450,
+    nepali: "सेकुवा",
+    name: "Chicken Sekuwa",
+    description: "Marinated overnight, grilled over charcoal, served with beaten rice.",
+    price: 350,
+    photo: "sekuwa",
   },
   {
-    nepali: "छोयला",
-    name: "Chicken Choila",
-    description: "Flame-grilled chicken tossed in mustard oil, green chilli and timur.",
-    price: 320,
+    nepali: "चाउमिन",
+    name: "Chicken Chowmein",
+    description: "Wok-tossed noodles with cabbage, carrot and spring onion.",
+    price: 180,
+    photo: "chowmein",
   },
   {
-    nepali: "चटामरी",
-    name: "Chatamari",
-    description: "A thin rice-flour crepe topped with minced chicken, egg and fresh coriander.",
-    price: 250,
+    nepali: "मसला चिया",
+    name: "Masala Chiya",
+    description: "Milk tea boiled with ginger, cardamom and clove. By the glass.",
+    price: 50,
+    photo: "chiya",
   },
 ];
 
@@ -87,12 +104,14 @@ export type MenuCategory = {
   label: string;
   nepali: string;
   blurb: string;
+  photo: PhotoKey;
   items: MenuItem[];
 };
 
 export const menu: MenuCategory[] = [
   {
     id: "momo",
+    photo: "momoDark",
     label: "Momo",
     nepali: "मःम",
     blurb: "Hand-folded every morning. Steamed, fried, in jhol or tossed in chilli.",
@@ -107,6 +126,7 @@ export const menu: MenuCategory[] = [
   },
   {
     id: "newari",
+    photo: "copperBowl",
     label: "Newari khaja",
     nepali: "नेवारी खाजा",
     blurb: "Kathmandu valley snacks, made the way the valley eats them.",
@@ -121,6 +141,7 @@ export const menu: MenuCategory[] = [
   },
   {
     id: "fast-food",
+    photo: "friedChicken",
     label: "Fast food",
     nepali: "फास्ट फूड",
     blurb: "Quick plates for lunch breaks and late cravings.",
@@ -137,6 +158,7 @@ export const menu: MenuCategory[] = [
   },
   {
     id: "grill",
+    photo: "skewers",
     label: "Grill & sekuwa",
     nepali: "सेकुवा",
     blurb: "Charcoal-grilled and best shared under the lights.",
@@ -151,6 +173,7 @@ export const menu: MenuCategory[] = [
   },
   {
     id: "drinks",
+    photo: "chiyaSun",
     label: "Drinks",
     nepali: "पेय",
     blurb: "Chiya by the glass, coffee and cold drinks for warm evenings.",
@@ -165,15 +188,5 @@ export const menu: MenuCategory[] = [
     ],
   },
 ];
-
-export const marqueeWords = [
-  ["मःम", "Momo"],
-  ["छोयला", "Choila"],
-  ["चटामरी", "Chatamari"],
-  ["सेकुवा", "Sekuwa"],
-  ["चाउमिन", "Chowmein"],
-  ["बारा", "Bara"],
-  ["चिया", "Chiya"],
-] as const;
 
 export const formatPrice = (price: number) => `Rs ${price.toLocaleString("en-IN")}`;
