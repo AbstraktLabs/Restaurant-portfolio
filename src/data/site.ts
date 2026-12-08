@@ -1,0 +1,176 @@
+// All editable site content lives here.
+//
+// Sources for the business facts (checked December 2026):
+// - Name, phone, Kalanki location, Facebook page: facebook.com/99foodieshub99,
+//   Yandex Maps and the Kata Khane (katajaam.com) listing.
+// - "Open until 9:30 PM": Yandex Maps. The opening time below is a placeholder.
+// - Map pin: Kata Khane listing (OpenStreetMap / Overture data). Confirm on site.
+// - Menu items and prices are a sample for the demo. Replace with the real menu.
+
+export const site = {
+  name: "99 Foodies Hub",
+  tagline: "Come hungry. Stay for the lights.",
+  area: "Khasi Bazar, Kalanki",
+  city: "Kathmandu-14, Nepal",
+  phone: "+977 976-1722630",
+  phoneHref: "tel:+9779761722630",
+  email: "99foodieshub@gmail.com",
+  facebook: "https://www.facebook.com/99foodieshub99/",
+  hours: [
+    { days: "Every day", time: "10:00 AM – 9:30 PM" },
+    { days: "Home delivery", time: "Till 9:30 PM" },
+  ],
+  hoursShort: "Open daily till 9:30 PM",
+  map: {
+    lat: 27.689551,
+    lng: 85.284397,
+  },
+} as const;
+
+export const mapEmbedUrl = `https://www.google.com/maps?q=${site.map.lat},${site.map.lng}&z=17&output=embed`;
+export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.map.lat},${site.map.lng}`;
+
+export const navLinks = [
+  { href: "#about", label: "The place" },
+  { href: "#dishes", label: "Dishes" },
+  { href: "#menu", label: "Menu" },
+  { href: "#evenings", label: "Evenings" },
+  { href: "#visit", label: "Visit" },
+] as const;
+
+export type Dish = {
+  nepali: string;
+  name: string;
+  description: string;
+  price: number;
+};
+
+export const signatureDishes: Dish[] = [
+  {
+    nepali: "मःम",
+    name: "Jhol Momo",
+    description: "Chicken momo steamed to order, served in a warm sesame and tomato jhol.",
+    price: 220,
+  },
+  {
+    nepali: "समय बजी",
+    name: "Samay Baji",
+    description: "The Newari platter. Beaten rice, choila, bara, egg, spiced potato and achar.",
+    price: 450,
+  },
+  {
+    nepali: "छोयला",
+    name: "Chicken Choila",
+    description: "Flame-grilled chicken tossed in mustard oil, green chilli and timur.",
+    price: 320,
+  },
+  {
+    nepali: "चटामरी",
+    name: "Chatamari",
+    description: "A thin rice-flour crepe topped with minced chicken, egg and fresh coriander.",
+    price: 250,
+  },
+];
+
+export type MenuItem = {
+  name: string;
+  price: number;
+  note?: string;
+  veg?: boolean;
+};
+
+export type MenuCategory = {
+  id: string;
+  label: string;
+  nepali: string;
+  blurb: string;
+  items: MenuItem[];
+};
+
+export const menu: MenuCategory[] = [
+  {
+    id: "momo",
+    label: "Momo",
+    nepali: "मःम",
+    blurb: "Hand-folded every morning. Steamed, fried, in jhol or tossed in chilli.",
+    items: [
+      { name: "Buff Steam Momo", price: 160, note: "10 pieces, tomato achar" },
+      { name: "Chicken Steam Momo", price: 180, note: "10 pieces, tomato achar" },
+      { name: "Veg Steam Momo", price: 140, note: "Cabbage, paneer, spring onion", veg: true },
+      { name: "Chicken Jhol Momo", price: 220, note: "Sesame and tomato broth" },
+      { name: "Chicken C-Momo", price: 240, note: "Fried, then tossed in chilli sauce" },
+      { name: "Buff Kothey Momo", price: 200, note: "Pan-fried on one side" },
+    ],
+  },
+  {
+    id: "newari",
+    label: "Newari khaja",
+    nepali: "नेवारी खाजा",
+    blurb: "Kathmandu valley snacks, made the way the valley eats them.",
+    items: [
+      { name: "Samay Baji Set", price: 450, note: "Beaten rice, choila, bara, egg, aalu, achar" },
+      { name: "Chicken Choila", price: 320, note: "Grilled, mustard oil, timur" },
+      { name: "Buff Choila", price: 300, note: "Smoky and hot" },
+      { name: "Bara with Egg", price: 180, note: "Black lentil patty" },
+      { name: "Chicken Chatamari", price: 250, note: "Rice crepe, minced chicken, egg" },
+      { name: "Aalu Tama", price: 180, note: "Potato and bamboo shoot curry", veg: true },
+    ],
+  },
+  {
+    id: "fast-food",
+    label: "Fast food",
+    nepali: "फास्ट फूड",
+    blurb: "Quick plates for lunch breaks and late cravings.",
+    items: [
+      { name: "Chicken Chowmein", price: 180, note: "Wok-tossed noodles" },
+      { name: "Veg Chowmein", price: 150, veg: true },
+      { name: "Chicken Chilli", price: 350, note: "Dry or with gravy" },
+      { name: "Chicken Burger", price: 300, note: "With fries" },
+      { name: "Veg Burger", price: 250, note: "With fries", veg: true },
+      { name: "Chicken Sandwich", price: 260, note: "Grilled, with coleslaw" },
+      { name: "French Fries", price: 160, veg: true },
+      { name: "Chicken Pizza", price: 450, note: '8", thin crust' },
+    ],
+  },
+  {
+    id: "grill",
+    label: "Grill & sekuwa",
+    nepali: "सेकुवा",
+    blurb: "Charcoal-grilled and best shared under the lights.",
+    items: [
+      { name: "Chicken Sekuwa", price: 350, note: "Marinated overnight" },
+      { name: "Pork Sekuwa", price: 400, note: "With beaten rice and radish achar" },
+      { name: "Buff Sukuti Sadeko", price: 380, note: "Dried meat, onion, chilli, lemon" },
+      { name: "Chicken Wings", price: 380, note: "6 pieces, spicy or BBQ" },
+      { name: "Bhatmas Sadeko", price: 150, note: "Roasted soybean salad", veg: true },
+      { name: "Peanut Sadeko", price: 160, veg: true },
+    ],
+  },
+  {
+    id: "drinks",
+    label: "Drinks",
+    nepali: "पेय",
+    blurb: "Chiya by the glass, coffee and cold drinks for warm evenings.",
+    items: [
+      { name: "Masala Chiya", price: 50, veg: true },
+      { name: "Black Tea", price: 40, veg: true },
+      { name: "Milk Coffee", price: 120, veg: true },
+      { name: "Cold Coffee", price: 200, veg: true },
+      { name: "Lemon Soda", price: 120, veg: true },
+      { name: "Mint Lemonade", price: 160, veg: true },
+      { name: "Sweet Lassi", price: 150, veg: true },
+    ],
+  },
+];
+
+export const marqueeWords = [
+  ["मःम", "Momo"],
+  ["छोयला", "Choila"],
+  ["चटामरी", "Chatamari"],
+  ["सेकुवा", "Sekuwa"],
+  ["चाउमिन", "Chowmein"],
+  ["बारा", "Bara"],
+  ["चिया", "Chiya"],
+] as const;
+
+export const formatPrice = (price: number) => `Rs ${price.toLocaleString("en-IN")}`;
