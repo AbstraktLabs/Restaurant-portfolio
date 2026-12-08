@@ -31,7 +31,7 @@ export function LightSign() {
             setLit((v) => !v);
             setPulls((n) => n + 1);
           }}
-          className="group relative -mb-2 flex flex-col items-center pr-1 text-cream/50 transition-colors hover:text-amber"
+          className="group relative -mb-2 flex flex-col items-center pr-1 text-cream/50 transition-colors hover:text-gold"
         >
           <span className="sr-only">{lit ? "Switch the sign lights off" : "Switch the sign lights on"}</span>
           <span
@@ -39,7 +39,7 @@ export function LightSign() {
             aria-hidden="true"
             className={`flex flex-col items-center ${pulls > 0 ? "cord-pulled" : ""}`}
           >
-            <span className="h-14 w-px bg-cream/30 transition-colors group-hover:bg-amber/60" />
+            <span className="h-14 w-px bg-cream/30 transition-colors group-hover:bg-gold/60" />
             <span className="cord-knob h-3.5 w-2.5 rounded-full bg-current" />
           </span>
           <span

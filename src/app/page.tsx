@@ -1,13 +1,14 @@
-import { About } from "@/components/About";
+import { Booking } from "@/components/Booking";
+import { Courtyard } from "@/components/Courtyard";
 import { Dishes } from "@/components/Dishes";
-import { Evenings } from "@/components/Evenings";
+import { Features } from "@/components/Features";
 import { Footer } from "@/components/Footer";
-import { Garland } from "@/components/Garland";
+import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
 import { Menu } from "@/components/Menu";
 import { Nav } from "@/components/Nav";
 import { RevealObserver } from "@/components/RevealObserver";
+import { Statement } from "@/components/Statement";
 import { Visit } from "@/components/Visit";
 
 export default function Home() {
@@ -16,14 +17,13 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Garland className="-mt-2" />
-        <About />
-        <Marquee />
-        <div className="bg-paper text-brown">
-          <Dishes />
-          <Menu />
-        </div>
-        <Evenings />
+        <Features />
+        <Dishes />
+        <Courtyard />
+        <Menu />
+        <Statement />
+        <Booking />
+        <Gallery />
         <Visit />
       </main>
       <Footer />

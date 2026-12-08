@@ -1,9 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Lobster, Mukta, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Lobster, Mukta, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-// Plus Jakarta Sans for all text, Mukta for Nepali (Devanagari) dish names,
-// Lobster only inside the logo.
+// Cormorant Garamond for headings, Plus Jakarta Sans for body text,
+// Mukta for Nepali (Devanagari) words, Lobster only inside the logo.
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
@@ -12,7 +20,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 const mukta = Mukta({
   variable: "--font-mukta",
-  weight: ["500", "700", "800"],
+  weight: ["400", "500", "700", "800"],
   subsets: ["devanagari", "latin"],
   display: "swap",
 });
@@ -31,14 +39,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#120b07",
+  themeColor: "#1c140e",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${mukta.variable} ${lobster.variable} antialiased`}
+      className={`${cormorant.variable} ${jakarta.variable} ${mukta.variable} ${lobster.variable} antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

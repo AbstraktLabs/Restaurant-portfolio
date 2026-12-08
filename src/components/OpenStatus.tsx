@@ -54,7 +54,7 @@ export function OpenStatus() {
     <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-cream/70">
       <span
         data-open={open}
-        className={`status-dot h-2 w-2 rounded-full ${open ? "bg-emerald-400" : "bg-chili"}`}
+        className={`status-dot h-2 w-2 rounded-full ${open ? "bg-emerald-400" : "bg-brick"}`}
       />
       <span className="font-semibold text-cream">{open ? "Open now" : "Closed now"}</span>
       <span>
